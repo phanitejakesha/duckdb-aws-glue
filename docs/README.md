@@ -48,6 +48,7 @@ Text tables are read the way their SerDe reads them:
 - LazySimpleSerDe:
   - The delimiter is `field.delim`, else `serialization.format`, else `\001`; a number from -128 to 127 is a byte code
     (`'1'` is `\001`, `'9'` a tab). NULL is `serialization.null.format`, `\N` by default. Fields are not quoted.
+  - `line.delim` (`LINES TERMINATED BY`) is ignored, as when Hive reads the table: records end at a line break.
   - `timestamp.formats` is not supported as the SerDe defines it (Joda-Time patterns, the longest match wins). Its
     patterns are hints: a `timestamp` field is trimmed and tried with `try_strptime` and each pattern strptime can
     express (`y`, `M`, `d`, `H`, `h`, `m`, `s`, `SSS`, `a`, `E` and quoted text), the first match in the list winning;
